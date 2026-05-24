@@ -1,0 +1,380 @@
+/* ==========================================================================
+   Mi Estilo Web - Hoja de Estilos Base (CSS3 Vanilla)
+   Implementación bajo la metodología BEM y accesibilidad WCAG 2.1 AA.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Propiedades del Documento y Tokens de Diseño
+   -------------------------------------------------------------------------- */
+:root {
+  /* Paleta de Colores (Azul Institucional y tonos complementarios) */
+  --color-primary: #1F4E79;
+  --color-primary-hover: #163756;
+  --color-secondary: #2E75B6;
+  --color-secondary-hover: #22588a;
+  
+  /* Colores de Fondo y Superficie */
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1F5F9;
+  
+  /* Colores de Texto (Contraste verificado para accesibilidad AA/AAA) */
+  --color-text-main: #1E293B;
+  --color-text-muted: #475569;
+  --color-text-on-primary: #FFFFFF;
+  
+  /* Estados de Interacción */
+  --color-focus-outline: #2E75B6;
+  --color-border: #CBD5E1;
+  --color-success: #15803D;
+  
+  /* Tipografía */
+  --font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-size-base: 16px;
+  
+  /* Espaciado */
+  --spacing-xs: 0.5rem;    /* 8px */
+  --spacing-sm: 0.75rem;   /* 12px */
+  --spacing-md: 1rem;      /* 16px */
+  --spacing-lg: 1.5rem;    /* 24px */
+  --spacing-xl: 2.5rem;    /* 40px */
+  
+  /* Bordes y Sombras */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  
+  /* Transiciones */
+  --transition-default: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Reseteo CSS e Inicialización
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--font-size-base);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-background);
+  color: var(--color-text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --------------------------------------------------------------------------
+   Accesibilidad (Foco y Elementos Ocultos)
+   -------------------------------------------------------------------------- */
+/* Enlace de salto rápido para accesibilidad por teclado */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  padding: var(--spacing-sm) var(--spacing-md);
+  z-index: 100;
+  transition: top 0.2s ease;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0 0 var(--border-radius-sm) 0;
+}
+
+.skip-link:focus {
+  top: 0;
+  outline: 3px solid var(--color-focus-outline);
+  outline-offset: 2px;
+}
+
+/* Foco visible y consistente */
+*:focus-visible {
+  outline: 3px solid var(--color-focus-outline);
+  outline-offset: 2px;
+}
+
+/* Ocultar elementos para lectores de pantalla pero mantenerlos accesibles */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Componentes del Sistema de Diseño (BEM)
+   -------------------------------------------------------------------------- */
+
+/* --- Componente: Botón (c-btn) --- */
+.c-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-family);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: var(--transition-default);
+}
+
+/* Modificador: Botón Primario */
+.c-btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+}
+
+.c-btn--primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* Modificador: Botón Secundario */
+.c-btn--secondary {
+  background-color: transparent;
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+}
+
+.c-btn--secondary:hover {
+  background-color: var(--color-secondary-hover);
+  color: var(--color-text-on-primary);
+  border-color: var(--color-secondary-hover);
+}
+
+/* --- Componente: Tarjeta (c-card) --- */
+.c-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-default);
+}
+
+.c-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.c-card__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.c-card__description {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-md);
+}
+
+/* --- Componente: Cabecera de Página (c-header) --- */
+.c-header {
+  background-color: var(--color-surface);
+  border-bottom: 3px solid var(--color-primary);
+  padding: var(--spacing-md) var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.c-header__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.c-header__brand-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* --- Componente: Menú de Navegación (c-nav) --- */
+.c-nav__list {
+  display: flex;
+  list-style: none;
+  gap: var(--spacing-md);
+}
+
+.c-nav__link {
+  color: var(--color-text-main);
+  text-decoration: none;
+  font-weight: 500;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+  transition: var(--transition-default);
+}
+
+.c-nav__link:hover {
+  background-color: var(--color-surface-muted);
+  color: var(--color-primary);
+}
+
+.c-nav__link--active {
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+  border-radius: 0;
+}
+
+/* --- Componente: Sección Principal (c-section) --- */
+.c-section {
+  padding: var(--spacing-xl) var(--spacing-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.c-section__title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-md);
+  position: relative;
+  padding-bottom: var(--spacing-xs);
+}
+
+.c-section__title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 60px;
+  height: 4px;
+  background-color: var(--color-secondary);
+  border-radius: var(--border-radius-sm);
+}
+
+.c-section__subtitle {
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Grid para diseño responsive */
+.c-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+/* --- Componente: Formulario (c-form) --- */
+.c-form {
+  background-color: var(--color-surface);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  max-width: 600px;
+}
+
+.c-form__group {
+  margin-bottom: var(--spacing-md);
+}
+
+.c-form__label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-text-main);
+}
+
+.c-form__control {
+  width: 100%;
+  padding: 0.75rem var(--spacing-sm);
+  font-family: var(--font-family);
+  font-size: 1rem;
+  color: var(--color-text-main);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  transition: var(--transition-default);
+}
+
+.c-form__control:focus {
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px rgba(46, 117, 182, 0.2);
+  outline: none;
+}
+
+/* --- Componente: Pie de Página (c-footer) --- */
+.c-footer {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  padding: var(--spacing-xl) var(--spacing-lg);
+  margin-top: var(--spacing-xl);
+}
+
+.c-footer__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  text-align: center;
+}
+
+.c-footer__text {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.c-footer__link {
+  color: var(--color-text-on-primary);
+  text-decoration: underline;
+  transition: var(--transition-default);
+}
+
+.c-footer__link:hover {
+  opacity: 0.8;
+}
+
+/* --------------------------------------------------------------------------
+   Consultas de Medios (Media Queries) para Adaptabilidad (Responsive)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .c-header__container {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+  
+  .c-nav__list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-sm);
+  }
+  
+  .c-section {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+  
+  .c-section__title {
+    font-size: 1.75rem;
+  }
+}

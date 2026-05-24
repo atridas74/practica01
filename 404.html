@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página no encontrada - 404 | Mi Bitácora de Viaje</title>
+  <meta name="description" content="La página solicitada no está disponible en mi diario de viaje. Te ayudo a regresar a la ruta principal de mi blog de buceo.">
+  
+  <!-- Tipografía Inter de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Estilos del Proyecto -->
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+  <!-- Enlace de salto rápido para accesibilidad por teclado -->
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <div class="l-app">
+    
+    <!-- Barra Superior para Móviles y Tabletas (c-topbar) -->
+    <header class="c-topbar">
+      <a href="index.html" class="c-topbar__brand">Bitácora de Viaje</a>
+      <button class="c-topbar__toggle-btn js-sidebar-toggle" aria-label="Abrir menú de navegación" aria-controls="navigation-sidebar" aria-expanded="false">
+        <svg class="c-topbar__icon" viewBox="0 0 24 24">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Menú Lateral Retraíble (c-sidebar) -->
+    <aside class="c-sidebar js-sidebar" id="navigation-sidebar" aria-label="Navegación principal">
+      <div class="c-sidebar__header">
+        <a href="index.html" class="c-sidebar__brand">Mi Bitácora</a>
+        <button class="c-sidebar__close-btn js-sidebar-close" aria-label="Cerrar menú de navegación" aria-controls="navigation-sidebar" aria-expanded="false">
+          <svg class="c-topbar__icon" viewBox="0 0 24 24">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="c-sidebar__nav">
+        <ul class="c-sidebar__menu">
+          <li><a href="index.html" class="c-sidebar__link">Inicio</a></li>
+          <li><a href="destino.html" class="c-sidebar__link">El Destino</a></li>
+          <li><a href="barco.html" class="c-sidebar__link">El Barco</a></li>
+          <li><a href="buceo.html" class="c-sidebar__link">El Buceo</a></li>
+          <li><a href="gente.html" class="c-sidebar__link">La Gente</a></li>
+        </ul>
+      </nav>
+      <div class="c-sidebar__footer">
+        <p>Diario de Viaje &copy; 2026</p>
+        <p style="margin-top: 5px; font-size: 0.75rem;">Estilo Web Personal</p>
+      </div>
+    </aside>
+
+    <!-- Capa de fondo para móviles al abrir el menú -->
+    <div class="c-overlay js-sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- Contenedor de Contenido Principal -->
+    <main class="c-main" id="contenido-principal">
+      
+      <!-- Contenido 404 -->
+      <section class="c-section" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; text-align: center;">
+        <h1 class="c-section__title" style="font-size: 4rem; margin-bottom: var(--spacing-sm);">Error 404</h1>
+        <h2 class="c-card__title" style="font-size: 1.5rem; margin-bottom: var(--spacing-md);">Rumbo Desviado de la Ruta</h2>
+        <p class="c-card__description" style="max-width: 600px; margin-bottom: var(--spacing-lg);">
+          La página o coordenada marina a la que intentas acceder no existe en mi bitácora. Te recomiendo regresar a mi página de inicio para retomar la ruta de navegación.
+        </p>
+        <div style="display: flex; gap: var(--spacing-sm);">
+          <a href="index.html" class="c-btn c-btn--primary">Regresar al Inicio</a>
+          <a href="destino.html" class="c-btn c-btn--secondary">Explorar Destino</a>
+        </div>
+      </section>
+
+      <!-- Pie de Página -->
+      <footer class="c-footer">
+        <div class="c-footer__container">
+          <nav aria-label="Navegación del pie de página">
+            <ul class="c-footer__nav">
+              <li><a href="index.html" class="c-footer__link">Inicio</a></li>
+              <li><a href="destino.html" class="c-footer__link">El Destino</a></li>
+              <li><a href="barco.html" class="c-footer__link">El Barco</a></li>
+              <li><a href="buceo.html" class="c-footer__link">El Buceo</a></li>
+              <li><a href="gente.html" class="c-footer__link">La Gente</a></li>
+            </ul>
+          </nav>
+          <p class="c-footer__text">
+            Este sitio web personal cumple con las directrices de accesibilidad <a href="#" class="c-footer__link--accent">WCAG 2.1 nivel AA</a>. Diseñado con HTML5 y CSS3 vanilla.
+          </p>
+          <p class="c-footer__text" style="opacity: 0.5; font-size: 0.8rem;">
+            &copy; 2026 Mi Bitácora de Viaje. Todos los derechos reservados.
+          </p>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Script del Menú de Navegación -->
+  <script src="assets/js/navigation.js"></script>
+</body>
+</html>
